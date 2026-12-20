@@ -58,6 +58,38 @@ Medidas recomendadas:
 - Aplicar mecanismos de limitação de tentativas.
 - Preferir protocolos seguros, como SFTP, quando aplicável.
 
+## Teste 2 — Brute Force em aplicação web (DVWA)
+
+### Configuração
+
+- Aplicação: Damn Vulnerable Web Application (DVWA)
+- Nível de segurança: Low
+- Método HTTP: GET
+- Ferramenta: Medusa
+- Módulo: web-form
+
+### Parâmetros identificados
+
+- Usuário: `username`
+- Senha: `password`
+- Envio: `Login`
+- Sessão: `PHPSESSID`
+
+### Resultado
+
+O Medusa identificou uma combinação válida de autenticação:
+
+- **Usuário:** `admin`
+- **Senha:** `password`
+
+O resultado foi indicado pela mensagem `ACCOUNT FOUND`, confirmando que a aplicação aceitou as credenciais testadas.
+
+### Análise
+
+O teste demonstrou como senhas fracas e ausência de mecanismos adequados de proteção contra tentativas automatizadas podem comprometer a autenticação de aplicações web.
+
+Medidas de proteção incluem limitação de tentativas, atrasos progressivos, monitoramento de autenticação, senhas fortes e autenticação multifator.
+
 ## Observação
 
 Todos os testes foram realizados exclusivamente em máquinas virtuais próprias, dentro de uma rede isolada, para fins educacionais.
