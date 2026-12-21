@@ -84,6 +84,10 @@ O Medusa identificou uma combinação válida de autenticação:
 
 O resultado foi indicado pela mensagem `ACCOUNT FOUND`, confirmando que a aplicação aceitou as credenciais testadas.
 
+### Evidência
+
+![Resultado do força bruta](evidencias/Captura_de_tela_20261220_185101.png)
+
 ### Análise
 
 O teste demonstrou como senhas fracas e ausência de mecanismos adequados de proteção contra tentativas automatizadas podem comprometer a autenticação de aplicações web.
