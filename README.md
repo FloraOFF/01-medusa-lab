@@ -94,6 +94,60 @@ O teste demonstrou como senhas fracas e ausência de mecanismos adequados de pro
 
 Medidas de proteção incluem limitação de tentativas, atrasos progressivos, monitoramento de autenticação, senhas fortes e autenticação multifator.
 
+## Teste 3 — Enumeração e Brute Force SMB
+
+### Identificação do serviço
+
+Foi realizada uma varredura para identificar serviços SMB:
+
+```bash
+nmap -sV -p 139,445 192.168.56.101
+```
+
+Foram identificadas as portas 139 e 445 abertas, executando Samba.
+
+### Enumeração de usuários
+
+Foi utilizada a ferramenta enum4linux:
+
+```bash
+enum4linux -U 192.168.56.101
+```
+
+A enumeração foi bem-sucedida, identificando 34 contas de usuário, incluindo `msfadmin`, `root`, `user` e `postgres`.
+
+Também foi identificado que o servidor permitia sessões anônimas.
+
+### Execução do Medusa
+
+```bash
+medusa -h 192.168.56.101 -u msfadmin -P passwords.txt -M smbnt -t 2 -f -v 6
+```
+
+### Resultado
+
+O Medusa identificou uma combinação válida:
+
+- **Usuário:** `msfadmin`
+- **Senha:** `msfadmin`
+- **Serviço:** SMB
+- **Resultado:** `SUCCESS (ADMIN$ - Access Allowed)`
+
+O resultado confirmou autenticação válida e acesso ao compartilhamento administrativo `ADMIN$`.
+
+### Evidência
+
+![Resultado do força bruta](evidencias/Captura_de_tela_20261220_191714.png)
+
+### Medidas de proteção
+
+- Desabilitar enumeração anônima quando desnecessária.
+- Utilizar senhas fortes e exclusivas.
+- Restringir o acesso às portas SMB.
+- Aplicar o princípio do menor privilégio.
+- Monitorar tentativas de autenticação.
+- Evitar exposição de compartilhamentos administrativos.
+
 ## Observação
 
 Todos os testes foram realizados exclusivamente em máquinas virtuais próprias, dentro de uma rede isolada, para fins educacionais.
